@@ -2,7 +2,12 @@
 
 use roaring::RoaringBitmap;
 
-#[allow(dead_code, clippy::duplicate_mod, clippy::redundant_static_lifetimes, clippy::unreadable_literal)]
+#[allow(
+    dead_code,
+    clippy::duplicate_mod,
+    clippy::redundant_static_lifetimes,
+    clippy::unreadable_literal
+)]
 #[rustfmt::skip]
 #[path = "../tables/tables.rs"]
 mod tables;
