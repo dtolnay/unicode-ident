@@ -2,22 +2,23 @@
 
 use roaring::RoaringBitmap;
 
+#[allow(dead_code, clippy::duplicate_mod, clippy::redundant_static_lifetimes, clippy::unreadable_literal)]
+#[rustfmt::skip]
+#[path = "../tables/tables.rs"]
+mod tables;
+
 pub fn xid_start_bitmap() -> RoaringBitmap {
-    let mut bitmap = RoaringBitmap::new();
-    for ch in '\0'..=char::MAX {
-        if unicode_ident::is_xid_start(ch) {
-            bitmap.insert(ch as u32);
-        }
-    }
-    bitmap
+    bitmap(tables::XID_START)
 }
 
 pub fn xid_continue_bitmap() -> RoaringBitmap {
+    bitmap(tables::XID_CONTINUE)
+}
+
+fn bitmap(ranges: &[(u32, u32)]) -> RoaringBitmap {
     let mut bitmap = RoaringBitmap::new();
-    for ch in '\0'..=char::MAX {
-        if unicode_ident::is_xid_continue(ch) {
-            bitmap.insert(ch as u32);
-        }
+    for &(lo, hi) in ranges {
+        bitmap.extend(lo..=hi);
     }
     bitmap
 }
