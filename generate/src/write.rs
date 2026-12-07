@@ -29,6 +29,14 @@ pub fn output(
 
     writeln!(
         out,
+        "/// The version of the Unicode Standard, as a `(major, minor, update)` tuple,",
+    );
+    writeln!(
+        out,
+        "/// that the `XID_Start` and `XID_Continue` tables in this crate were generated from.",
+    );
+    writeln!(
+        out,
         "pub const UNICODE_VERSION: (u8, u8, u8) = {:?};",
         properties.unicode_version(),
     );
