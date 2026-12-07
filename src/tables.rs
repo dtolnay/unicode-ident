@@ -9,6 +9,8 @@ pub(crate) struct Align8<T>(pub(crate) T);
 #[repr(C, align(64))]
 pub(crate) struct Align64<T>(pub(crate) T);
 
+/// The version of the Unicode Standard, as a `(major, minor, update)` tuple,
+/// that the `XID_Start` and `XID_Continue` tables in this crate were generated from.
 pub const UNICODE_VERSION: (u8, u8, u8) = (18, 0, 0);
 
 pub(crate) const ASCII_START: u128 = 0x7fffffe07fffffe0000000000000000;
